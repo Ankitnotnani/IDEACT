@@ -1,24 +1,65 @@
-# IDEACT — Intelligent SDG-Oriented Hackathon Advisor
+<div align="center">
 
-> Minor Project | B.Tech CSE (AI & ML) | UPES Dehradun | 2025–26  
-> Mentor: Prof. Aryan Gupta, Department of CSE
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=180&section=header&text=IDEACT&fontSize=42&fontColor=fff&animation=twinkling&fontAlignY=32&desc=Intelligent%20SDG-oriented%20hackathon%20advisor%20%7C%20NLP%20%2B%20FastAPI&descAlignY=55&descSize=16"/>
 
-IDEACT is a web-based AI platform that takes a hackathon problem statement, maps it to relevant UN Sustainable Development Goals using NLP, and generates structured project ideas with a full execution roadmap.
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&pause=1200&color=58A6FF&center=true&vCenter=true&width=800&lines=IDEACT;Map%2Bproblem%2Bstatements%2Bto%2BUN%2BSDGs;NLP%2B%252B%2Bscikit-learn%2B%252B%2BFastAPI;UPES%2BMinor%2BProject%2B2025-26" alt="Typing SVG" />
 
-Most hackathon platforms just list problems. SDG portals give theory. Generic chatbots give filler. IDEACT connects all three into a working decision-support system.
+<br/>
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/ankit-notnani-24b11823a)
+[![Gmail](https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ankitnotnani6497@gmail.com)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Ankitnotnani/IDEACT)
+
+</div>
 
 ---
 
+## 1. Live URLs
+
+| What | URL | Notes |
+|---|---|---|
+| Source code | https://github.com/Ankitnotnani/IDEACT | This repo |
+
+There is no hosted deployment of IDEACT right now. Run the backend locally and open `frontend/index.html` (steps below).
+
+---
+
+## About the Project
+
+> Minor Project | B.Tech CSE (AI & ML) | UPES Dehradun | 2025-26
+> Mentor: Prof. Aryan Gupta, Department of CSE
+
+IDEACT is a web-based platform that takes a hackathon problem statement, maps it to relevant UN Sustainable Development Goals using NLP, and generates structured project ideas with an execution roadmap.
+
 ## What It Does
 
-You paste a problem statement. IDEACT:
+Paste a problem statement. IDEACT:
 
-1. Preprocesses it — tokenization, stopword removal, lemmatization
+1. Preprocesses it (tokenization, stopword removal, lemmatization)
 2. Extracts top keywords using term frequency
-3. Classifies it against all 17 UN SDGs using a trained ML model
-4. Finds similar problems from a curated hackathon dataset via cosine similarity
-5. Generates 1–5 structured project ideas with features, tech stack, SDG alignment, and India scheme fit
-6. Builds a week-by-week execution roadmap (1–12 weeks, configurable)
+3. Classifies it against the 17 UN SDGs with a trained Logistic Regression model (OneVsRest, multi-label)
+4. Finds similar problems from the dataset with TF-IDF cosine similarity
+5. Generates 1 to 5 structured project ideas (features, tech stack, SDG alignment, India scheme fit)
+6. Builds a week-by-week execution roadmap (1 to 12 weeks, configurable)
+
+---
+
+## Tech Stack
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![NLTK](https://img.shields.io/badge/NLTK-154F5B?style=for-the-badge&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+
+| Layer | Tech |
+|---|---|
+| Backend | Python, FastAPI, Pydantic |
+| NLP / ML | NLTK, scikit-learn (TF-IDF, Logistic Regression), NumPy |
+| Frontend | Single HTML file with CSS and JavaScript |
 
 ---
 
@@ -26,30 +67,28 @@ You paste a problem statement. IDEACT:
 
 ```
 frontend/
-  index.html          ← Single-file UI (no build step needed)
+  index.html          <- Single-file UI in plain HTML/CSS/JS (no build step)
 
 backend/
-  main.py             ← FastAPI app entry point
+  main.py             <- FastAPI app entry point
   routes/
-    analyze.py        ← POST /api/v1/analyze
-    ideas.py          ← POST /api/v1/ideas
-    roadmap.py        ← POST /api/v1/roadmap
+    analyze.py        <- POST /api/v1/analyze
+    ideas.py          <- POST /api/v1/ideas
+    roadmap.py        <- POST /api/v1/roadmap
   services/
-    nlp.py            ← Preprocessing pipeline
-    similarity.py     ← TF-IDF cosine similarity index
-    recommender.py    ← Idea + roadmap generation engine
+    nlp.py            <- Preprocessing pipeline
+    similarity.py     <- TF-IDF cosine similarity index
+    recommender.py    <- Idea + roadmap generation engine
   model/
-    train_model.py    ← Train the SDG classifier
-    predict.py        ← Load model + run predictions
-    model.pkl         ← Pre-trained Logistic Regression model
-    vectorizer.pkl    ← TF-IDF vectorizer
+    train_model.py    <- Train the SDG classifier
+    predict.py        <- Load model + run predictions
+    model.pkl         <- Pre-trained Logistic Regression model
+    vectorizer.pkl    <- TF-IDF vectorizer
     label_binarizer.pkl
   data/
-    hackathon_dataset.json    ← Curated problem statements
-    sdg_knowledge_base.json   ← SDG definitions and keywords
+    hackathon_dataset.json    <- 510 problem statements generated from templates (generate_dataset.py)
+    sdg_knowledge_base.json   <- SDG definitions and keywords
 ```
-
-**Tech Stack:** Python · FastAPI · Scikit-learn · NLTK · React (single-file) · HTML/CSS/JS
 
 ---
 
@@ -63,6 +102,8 @@ backend/
 | POST | `/api/v1/analyze` | Preprocess + predict SDGs |
 | POST | `/api/v1/ideas` | Generate project ideas |
 | POST | `/api/v1/roadmap` | Generate execution roadmap |
+
+---
 
 ---
 
@@ -116,6 +157,8 @@ Make sure the backend is running first.
 
 ---
 
+---
+
 ## Sample API Usage
 
 **Analyze a problem statement:**
@@ -144,25 +187,29 @@ curl -X POST http://localhost:8000/api/v1/roadmap \
 
 ---
 
+---
+
+## Model Results and Limits
+
+`backend/model/metrics.json` from the training run: 433 training samples, 77 test samples, 884 features, 17 SDG labels, macro F1 0.9412.
+
+These numbers come from a dataset that `backend/data/generate_dataset.py` builds from templates, so they describe that dataset only. They are not a measure of how well the model handles real hackathon problem statements.
+
+---
+
 ## Team
 
-| Name | SAP ID | Role |
-|------|--------|------|
-| Ankit Notnani | 500124273 | AI/ML & Backend |
-| Abhishree Panwar | 500119231 | Data & Research |
-| Chaitanya Gaur | 500122644 | Frontend |
-| Kshaunish Singh | 500120272 | Backend & APIs |
+| Name | Role |
+|---|---|
+| Ankit Notnani | AI/ML & Backend |
+| Abhishree Panwar | Data & Research |
+| Chaitanya Gaur | Frontend |
+| Kshaunish Singh | Backend & APIs |
 
 **Mentor:** Prof. Aryan Gupta, Department of CSE, UPES Dehradun
 
----
+<div align="center">
 
-## SDGs Covered
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=100&section=footer"/>
 
-All 17 UN Sustainable Development Goals — from No Poverty (SDG 1) to Partnerships for the Goals (SDG 17). The classifier supports multi-SDG predictions with confidence scores.
-
----
-
-## License
-
-MIT License — free to use, modify, and distribute with attribution.
+</div>
